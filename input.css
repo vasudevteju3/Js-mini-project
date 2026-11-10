@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+
+@media (max-width: 400px) {
+    #cancel-btn {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 500px) {
+    #hello{
+        flex-wrap: wrap;
+    }
+
+    #eandd{
+        flex-basis: 100%;
+        justify-content: flex-start;
+    }
+   
+}
