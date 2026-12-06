@@ -48,6 +48,10 @@ taskForm.addEventListener('submit', (e) => {
             return task
             
         })
+
+         localStorage.setItem("task",JSON.stringify(store))
+
+
     }else{
           let taskValue1 = {
         id: Date.now(),
@@ -55,6 +59,7 @@ taskForm.addEventListener('submit', (e) => {
         isCompleted: false
     }
     store.push(taskValue1)
+  localStorage.setItem("task",JSON.stringify(store))
     //  addTask(taskValue1)
     }
     taskInput.value = ""
@@ -81,7 +86,7 @@ taskForm.addEventListener('submit', (e) => {
 //         isCompleted: false
 //     }
 // ]
-let store = []
+let store = JSON.parse(localStorage.getItem("task")) || []
 
 function renderTask() {
     tasklist.innerHTML = ""
@@ -111,7 +116,7 @@ function renderTask() {
 
 
     tasklist.append(list)
-console.log(store);
+// console.log(store);
 
 
     })
@@ -230,6 +235,7 @@ tasklist.addEventListener('click', (e) => {
             }
             return task
         })
+         localStorage.setItem("task",JSON.stringify(store))
 
         console.log(store);
     }
@@ -248,6 +254,7 @@ function deleteBtn(e, id) {
         }
 
     })
+     localStorage.setItem("task",JSON.stringify(store))
     console.log(store);
     renderTask()
 }
